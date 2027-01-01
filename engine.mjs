@@ -81,14 +81,15 @@ export function align(a,b,floor=.38){
 }
 
 function lines(s){
-  const arr=s.split(/\r?\n/).map(t=>t.trim()).filter(Boolean);
-  if(!arr.length||arr.length>100||arr.some(t=>t.length>600))
+  const arr=s.split(/\r?\n/).map((t,k)=>({text:t.trim(),line:k+1})).filter(r=>r.text);
+  if(!arr.length||arr.length>100||arr.some(r=>r.text.length>600))
     throw Error('Each draft needs 1–100 nonempty lines, up to 600 characters each.');
   return arr;
 }
 
 export function compare(oldText,newText) {
-  const a=lines(oldText), b=lines(newText), links=align(a,b);
+  const oldRows=lines(oldText), newRows=lines(newText);
+  const a=oldRows.map(r=>r.text), b=newRows.map(r=>r.text), links=align(a,b);
   const used=new Set(links.map(l=>l.j));
   const rows=links.map(({i,j,score,uncertain})=>{
     const before=a[i],after=b[j]||'',flags=[];
@@ -104,9 +105,9 @@ export function compare(oldText,newText) {
       ]) if(String(before.match(re)).toLowerCase()!==String(after.match(re)).toLowerCase()) flags.push(name);
       if(before!==after && !flags.some(f=>!['Check pairing','Reordered'].includes(f))) flags.push('Edited');
     }
-    return {i,j,before,after,score,flags};
+    return {i,j,oldLine:oldRows[i].line,newLine:j<0?null:newRows[j].line,before,after,score,flags};
   });
-  b.forEach((after,j)=>{if(!used.has(j)) rows.push({i:-1,j,before:'',after,flags:['New only']});});
+  b.forEach((after,j)=>{if(!used.has(j)) rows.push({i:-1,j,oldLine:null,newLine:newRows[j].line,before:'',after,flags:['New only']});});
   return rows;
 }
 
