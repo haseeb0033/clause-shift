@@ -1,4 +1,4 @@
-import {compare,diff} from './engine.mjs';
+import {compare,diff} from './engine.mjs?v=source-lines-1';
 const el=id=>document.getElementById(id);
 const create=(tag,text='')=>{const n=document.createElement(tag); n.textContent=text;return n};
 let rows=[];
@@ -14,9 +14,9 @@ function draw(){
     for(const f of r.flags.length?r.flags:['Unchanged']) tags.append(create('span',f));
     if(r.i>=0&&r.j>=0)tags.append(create('small',Math.round(100*r.score)+'% similarity'));
     diff(r.before,r.after).forEach((parts,k)=>{
-      const side=create('div'),index=k?r.j:r.i;
+      const side=create('div'),line=k?r.newLine:r.oldLine;
       if(!k)side.className='old';
-      side.append(create('small',index<0?'No pairing':(k?'Revised ':'Original ')+(index+1)));
+      side.append(create('small',line===null?'No pairing':(k?'Revised line ':'Original line ')+line));
       for(const [text,changed] of parts)side.append(changed?create('mark',text):document.createTextNode(text));
       pair.append(side);
     });
