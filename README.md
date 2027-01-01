@@ -1,5 +1,7 @@
 # Clause Shift
 
+[Try the live comparison](https://haseeb0033.github.io/ai-engineering-portfolio/clause-shift/) · Runs in your browser with no sign-in.
+
 Compare two scopes of work even when the client rearranges the paragraphs. Freelancers and agency leads can review changed fees, deadlines and permissions side by side and export the evidence before accepting a revision.
 
 ![Actual desktop interface showing reordered payment and delivery clauses and a changed sharing permission](docs/desktop.png)
