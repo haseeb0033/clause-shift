@@ -14,7 +14,7 @@ Compare two scopes of work even when the client rearranges the paragraphs. Freel
 2. Install Python 3 and a current browser. Node.js 22+ is needed only for verification. No packages or API keys are required.
 3. Run `python -m http.server 8076 --bind 127.0.0.1` and visit http://127.0.0.1:8076/ over HTTP so JavaScript modules load.
 4. Select **Load sample**. The review shows five rows including two reordered clauses, one addition and one removal. Payment moves from line 1 to 2, PKR 80,000 becomes PKR 95,000 and 14 days becomes 30. Check how “must not share” becomes “may share”.
-5. Paste one clause per line in each draft and select **Compare drafts**. Try `Pay PKR 100` against `Pay USD 100` to see the amount flag. Toggle unchanged rows and export JSON. Indices start at zero and -1 means unmatched. Export includes draft text, so protect the file. Editing clears stale results.
+5. Paste one clause per line in each draft and select **Compare drafts**. Try `Pay PKR 100` against `Pay USD 100` to see the amount flag. Toggle unchanged rows and export JSON. The review shows one-based pasted line numbers, including blank lines. Export keeps zero-based nonempty-clause indices (`i`, `j`, where -1 means unmatched) and adds one-based source lines (`oldLine`, `newLine`, where null means unmatched). Export includes draft text, so protect the file. Editing clears stale results.
 
 ## How it works
 
@@ -32,7 +32,7 @@ Run `node --test test.mjs` and `node evaluate.mjs`. Compare with [results.json](
 | Best unused candidate in source order, same features and cutoff | 15/17 | 15/18 | 0.857 |
 | Global assignment | 17/17 | 17/18 | 0.971 |
 
-This small developer check measures pairing only. It cannot establish real contract accuracy or legal significance. “Keep all records confidential” and “Never disclose documents” lack lexical overlap. Always check unmatched lines. Similar templates can pair incorrectly. Split or merged clauses, scanned files and multilingual semantics are outside scope. English rules miss indirect obligations. Compare 1–100 nonempty lines per draft, each at most 600 UTF-16 units.
+This small developer check measures pairing only. It cannot establish real contract accuracy or legal significance. “Keep all records confidential” and “Never disclose documents” lack lexical overlap. Always check unmatched lines. Similar templates can pair incorrectly. Split or merged clauses, scanned files and multilingual semantics are outside scope. English rules miss indirect obligations. If the targets of existing modal verbs swap, e.g. 'must not publish previews but may share source files' becomes 'must not share source files but may publish previews', the word diff may label it only Edited. Review both texts even at high similarity; flags are hints, not semantic or legal judgments. Compare 1–100 nonempty lines per draft, each at most 600 UTF-16 units.
 
 ## Pilot
 
